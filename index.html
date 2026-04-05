@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AutoClean — Intelligent Data Preprocessing</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: #2a2a38;
+    --accent: #6ee7b7;
+    --accent2: #818cf8;
+    --accent3: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --danger: #f87171;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(110,231,183,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110,231,183,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(110,231,183,0.3);
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #e2e8f0 0%, #6ee7b7 50%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 14px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 400;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Pipeline pills */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+    gap: 8px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .pill {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 2px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Main card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .card-header .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #f87171; }
+  .dot-yellow { background: #fbbf24; }
+  .dot-green { background: #34d399; }
+
+  .card-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-left: 8px;
+  }
+
+  .card-body { padding: 32px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Drop zone */
+  .drop-zone {
+    border: 2px dashed var(--border);
+    border-radius: 4px;
+    padding: 48px 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+  }
+
+  .drop-zone:hover, .drop-zone.over {
+    border-color: var(--accent);
+    background: rgba(110,231,183,0.03);
+  }
+
+  .drop-icon {
+    font-size: 40px;
+    margin-bottom: 14px;
+    filter: grayscale(0.5);
+  }
+
+  .drop-zone input[type="file"] {
+    position: absolute; inset: 0;
+    opacity: 0; cursor: pointer;
+    width: 100%; height: 100%;
+  }
+
+  .drop-label {
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .drop-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .file-selected {
+    margin-top: 14px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: rgba(110,231,183,0.08);
+    border: 1px solid rgba(110,231,183,0.2);
+    border-radius: 3px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  /* URL input */
+  .url-input-wrap {
+    display: flex;
+    gap: 10px;
+  }
+
+  input[type="text"], input[type="url"] {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus { border-color: var(--accent); }
+
+  /* Config grid */
+  .config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+  }
+
+  .config-item label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    transition: border-color 0.2s;
+  }
+
+  select:focus { border-color: var(--accent2); }
+
+  /* Checkboxes */
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .checkbox-row input[type="checkbox"] {
+    width: 16px; height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .checkbox-row span {
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  /* Button */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    background: var(--accent);
+    color: #0a0a0f;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .btn:hover { background: #a7f3d0; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* Progress */
+  .progress-wrap {
+    display: none;
+    margin-top: 24px;
+  }
+
+  .progress-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.4s ease;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.3); }
+    100% { filter: brightness(1); }
+  }
+
+  /* Results */
+  .result-card {
+    display: none;
+    margin-top: 32px;
+    border: 1px solid rgba(110,231,183,0.3);
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgba(110,231,183,0.04);
+    animation: fadeUp 0.4s ease;
+  }
+
+  .result-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(110,231,183,0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(110,231,183,0.06);
+  }
+
+  .result-header h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .result-body { padding: 24px; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .log-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 16px;
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .log-box span.kw { color: var(--accent); }
+  .log-box span.num { color: var(--accent3); }
+  .log-box span.type { color: var(--accent2); }
+
+  .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .dl-btn:hover { background: rgba(110,231,183,0.1); }
+
+  /* Error */
+  .error-box {
+    display: none;
+    padding: 14px 18px;
+    background: rgba(248,113,113,0.08);
+    border: 1px solid rgba(248,113,113,0.3);
+    border-radius: 3px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--danger);
+    margin-top: 16px;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="badge">⚡ Data Intelligence</div>
+    <h1>AutoClean</h1>
+    <p class="subtitle">Intelligent preprocessing engine for CSV, Excel &amp; JSON datasets. Upload a file or paste a URL — get a clean dataset in seconds.</p>
+  </div>
+
+  <div class="pipeline">
+    <div class="pill"><span class="dot"></span>Handle Missing Values</div>
+    <div class="pill"><span class="dot" style="background:var(--accent2)"></span>Remove Duplicates</div>
+    <div class="pill"><span class="dot" style="background:var(--accent3)"></span>Fix Data Types</div>
+    <div class="pill"><span class="dot" style="background:#f87171"></span>Outlier Detection</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="dot dot-red"></div>
+      <div class="dot dot-yellow"></div>
+      <div class="dot dot-green"></div>
+      <span class="card-title">autoclean_pipeline.py</span>
+    </div>
+    <div class="card-body">
+
+      <!-- Source tabs -->
+      <div class="tabs">
+        <div class="tab active" data-tab="upload">📁 File Upload</div>
+        <div class="tab" data-tab="url">🌐 URL / Link</div>
+      </div>
+
+      <!-- Upload panel -->
+      <div class="tab-panel active" id="tab-upload">
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.json" />
+          <div class="drop-icon">📊</div>
+          <div class="drop-label">Drop your dataset here</div>
+          <div class="drop-sub">CSV · XLSX · JSON — or click to browse</div>
+        </div>
+        <div class="file-selected" id="fileSelectedInfo">
+          <span>✅</span>
+          <span id="fileNameDisplay">—</span>
+        </div>
+      </div>
+
+      <!-- URL panel -->
+      <div class="tab-panel" id="tab-url">
+        <div class="url-input-wrap">
+          <input type="url" id="urlInput" placeholder="https://example.com/dataset.csv" />
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:var(--muted);">
+          Supports direct links to CSV, Excel or JSON files.
+        </div>
+      </div>
+
+      <!-- Config -->
+      <div class="config-grid">
+        <div class="config-item">
+          <label>Missing Value Strategy</label>
+          <select id="missing">
+            <option value="smart">Smart (median / mode)</option>
+            <option value="mean">Mean fill</option>
+            <option value="drop">Drop rows</option>
+          </select>
+        </div>
+        <div class="config-item">
+          <label>Outlier Handling</label>
+          <select id="outliers">
+            <option value="cap">Cap (Winsorize)</option>
+            <option value="remove">Remove rows</option>
+          </select>
+        </div>
+        <div class="config-item">
+          <label>Output Format</label>
+          <select id="outFmt">
+            <option value="csv">CSV</option>
+            <option value="xlsx">Excel (.xlsx)</option>
+            <option value="json">JSON</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="dedup" checked />
+        <span>Remove duplicate rows automatically</span>
+      </div>
+
+      <button class="btn" id="cleanBtn" onclick="runClean()">
+        <span>⚡</span> Run AutoClean
+      </button>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-label">
+          <span id="progressMsg">Processing…</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+
+      <!-- Results -->
+      <div class="result-card" id="resultCard">
+        <div class="result-header">
+          <span>✅</span>
+          <h3>Cleaning Complete</h3>
+        </div>
+        <div class="result-body">
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="log-box" id="logBox"></div>
+          <a class="dl-btn" id="downloadLink" href="#" download>⬇ Download Cleaned File</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// Tab switching
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('tab-' + t.dataset.tab).classList.add('active');
+  });
+});
+
+// Drag & drop
+const dz = document.getElementById('dropZone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+dz.addEventListener('drop', e => {
+  e.preventDefault();
+  dz.classList.remove('over');
+  const f = e.dataTransfer.files[0];
+  if (f) setFile(f);
+});
+
+document.getElementById('fileInput').addEventListener('change', e => {
+  if (e.target.files[0]) setFile(e.target.files[0]);
+});
+
+let selectedFile = null;
+function setFile(f) {
+  selectedFile = f;
+  const info = document.getElementById('fileSelectedInfo');
+  document.getElementById('fileNameDisplay').textContent = `${f.name} (${(f.size/1024).toFixed(1)} KB)`;
+  info.style.display = 'flex';
+}
+
+// Progress animation
+const steps = [
+  [0, 15,  'Loading dataset…'],
+  [15, 35, 'Detecting data types…'],
+  [35, 55, 'Handling missing values…'],
+  [55, 70, 'Removing duplicates…'],
+  [70, 90, 'Detecting & capping outliers…'],
+  [90, 99, 'Finalising output…'],
+];
+
+function animateProgress(onDone) {
+  let stepIdx = 0;
+  let current = 0;
+  const fill = document.getElementById('progressFill');
+  const pct  = document.getElementById('progressPct');
+  const msg  = document.getElementById('progressMsg');
+  
+  const tick = setInterval(() => {
+    if (stepIdx >= steps.length) { clearInterval(tick); onDone(); return; }
+    const [from, to, label] = steps[stepIdx];
+    current = Math.min(current + 1, to);
+    fill.style.width = current + '%';
+    pct.textContent = current + '%';
+    msg.textContent = label;
+    if (current >= to) stepIdx++;
+  }, 30);
+  return tick;
+}
+
+async function runClean() {
+  const btn = document.getElementById('cleanBtn');
+  const errorBox = document.getElementById('errorBox');
+  const resultCard = document.getElementById('resultCard');
+  const progressWrap = document.getElementById('progressWrap');
+
+  errorBox.style.display = 'none';
+  resultCard.style.display = 'none';
+
+  // Determine source
+  const activeTab = document.querySelector('.tab.active').dataset.tab;
+  const url = document.getElementById('urlInput').value.trim();
+
+  if (activeTab === 'upload' && !selectedFile) {
+    showError('Please select a file first.'); return;
+  }
+  if (activeTab === 'url' && !url) {
+    showError('Please enter a URL.'); return;
+  }
+
+  btn.disabled = true;
+  progressWrap.style.display = 'block';
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('progressPct').textContent = '0%';
+
+  // Build form data
+  const fd = new FormData();
+  if (activeTab === 'upload') {
+    fd.append('file', selectedFile);
+  } else {
+    fd.append('url', url);
+  }
+  fd.append('missing',  document.getElementById('missing').value);
+  fd.append('outliers', document.getElementById('outliers').value);
+  fd.append('dupes',    document.getElementById('dedup').checked ? 'true' : 'false');
+  fd.append('out_fmt',  document.getElementById('outFmt').value);
+
+  // Start visual progress while waiting for server
+  let ticker = animateProgress(() => {});
+
+  try {
+    const res = await fetch('/api/clean', { method: 'POST', body: fd });
+    clearInterval(ticker);
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ error: res.statusText }));
+      throw new Error(err.error || 'Server error');
+    }
+
+    // Finish bar
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressPct').textContent = '100%';
+    document.getElementById('progressMsg').textContent = 'Done!';
+
+    // Parse summary from header
+    const summaryHeader = res.headers.get('X-Cleaning-Report');
+    const summary = summaryHeader ? JSON.parse(summaryHeader) : {};
+
+    // Get the blob for download
+    const blob = await res.blob();
+    const dlUrl = URL.createObjectURL(blob);
+    const fmt = document.getElementById('outFmt').value;
+    const link = document.getElementById('downloadLink');
+    link.href = dlUrl;
+    link.download = `cleaned_data.${fmt}`;
+
+    showResults(summary, fmt);
+
+  } catch (err) {
+    clearInterval(ticker);
+    progressWrap.style.display = 'none';
+    showError(err.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function showError(msg) {
+  const eb = document.getElementById('errorBox');
+  eb.textContent = '❌ ' + msg;
+  eb.style.display = 'block';
+}
+
+function showResults(s, fmt) {
+  const statsGrid = document.getElementById('statsGrid');
+  const logBox = document.getElementById('logBox');
+
+  // Stats
+  const stats = [
+    { val: s.rows_before ?? '—',      label: 'Rows Before' },
+    { val: s.rows_after ?? '—',       label: 'Rows After' },
+    { val: s.rows_removed ?? '—',     label: 'Rows Removed' },
+    { val: s.missing_before ?? '—',   label: 'Missing Before' },
+    { val: s.missing_after ?? '—',    label: 'Missing After' },
+    { val: s.duplicates_removed ?? '—', label: 'Dupes Removed' },
+  ];
+
+  statsGrid.innerHTML = stats.map(s =>
+    `<div class="stat">
+      <div class="stat-val">${s.val}</div>
+      <div class="stat-label">${s.label}</div>
+    </div>`
+  ).join('');
+
+  // Log (placeholder since we just have summary from header)
+  logBox.innerHTML = `
+    <span class="kw">[dtype]</span> Auto-detected and fixed column data types<br>
+    <span class="kw">[duplicates]</span> Removed <span class="num">${s.duplicates_removed}</span> duplicate rows<br>
+    <span class="kw">[missing]</span> Resolved <span class="num">${(s.missing_before - s.missing_after)}</span> missing values using smart strategy<br>
+    <span class="kw">[outlier]</span> Outliers capped via IQR Winsorization on numeric columns<br>
+    <span class="type">[output]</span> Cleaned file ready as <span class="num">.${fmt}</span>
+  `;
+
+  document.getElementById('resultCard').style.display = 'block';
+  document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>

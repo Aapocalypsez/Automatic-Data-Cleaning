@@ -1,0 +1,501 @@
+CustomerID,Name,Age,Email,Salary,Department,JoinDate,Score,Active,Region
+1001,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1002,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1003,,13.0,,,Finance,not-a-date,,True,East
+1004,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1005,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1006,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1007,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1008,,32.0,,,Marketing,2022-02-14,76.5,True,
+1009,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1010,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1011,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1012,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1013,,13.0,,,Finance,not-a-date,,True,East
+1014,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1015,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1016,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1017,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1018,,32.0,,,Marketing,2022-02-14,76.5,True,
+1019,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1020,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1021,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1022,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1023,,13.0,,,Finance,not-a-date,,True,East
+1024,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1025,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1026,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1027,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1028,,32.0,,,Marketing,2022-02-14,76.5,True,
+1029,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1030,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1031,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1032,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1033,,13.0,,,Finance,not-a-date,,True,East
+1034,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1035,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1036,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1037,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1038,,32.0,,,Marketing,2022-02-14,76.5,True,
+1039,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1040,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1041,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1042,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1043,,13.0,,,Finance,not-a-date,,True,East
+1044,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1045,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1046,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1047,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1048,,32.0,,,Marketing,2022-02-14,76.5,True,
+1049,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1050,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1051,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1052,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1053,,13.0,,,Finance,not-a-date,,True,East
+1054,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1055,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1056,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1057,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1058,,32.0,,,Marketing,2022-02-14,76.5,True,
+1059,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1060,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1061,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1062,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1063,,13.0,,,Finance,not-a-date,,True,East
+1064,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1065,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1066,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1067,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1068,,32.0,,,Marketing,2022-02-14,76.5,True,
+1069,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1070,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1071,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1072,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1073,,13.0,,,Finance,not-a-date,,True,East
+1074,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1075,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1076,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1077,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1078,,32.0,,,Marketing,2022-02-14,76.5,True,
+1079,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1080,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1081,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1082,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1083,,13.0,,,Finance,not-a-date,,True,East
+1084,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1085,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1086,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1087,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1088,,32.0,,,Marketing,2022-02-14,76.5,True,
+1089,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1090,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1091,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1092,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1093,,13.0,,,Finance,not-a-date,,True,East
+1094,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1095,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1096,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1097,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1098,,32.0,,,Marketing,2022-02-14,76.5,True,
+1099,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1100,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1101,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1102,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1103,,13.0,,,Finance,not-a-date,,True,East
+1104,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1105,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1106,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1107,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1108,,32.0,,,Marketing,2022-02-14,76.5,True,
+1109,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1110,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1111,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1112,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1113,,13.0,,,Finance,not-a-date,,True,East
+1114,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1115,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1116,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1117,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1118,,32.0,,,Marketing,2022-02-14,76.5,True,
+1119,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1120,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1121,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1122,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1123,,13.0,,,Finance,not-a-date,,True,East
+1124,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1125,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1126,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1127,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1128,,32.0,,,Marketing,2022-02-14,76.5,True,
+1129,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1130,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1131,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1132,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1133,,13.0,,,Finance,not-a-date,,True,East
+1134,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1135,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1136,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1137,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1138,,32.0,,,Marketing,2022-02-14,76.5,True,
+1139,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1140,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1141,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1142,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1143,,13.0,,,Finance,not-a-date,,True,East
+1144,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1145,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1146,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1147,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1148,,32.0,,,Marketing,2022-02-14,76.5,True,
+1149,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1150,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1151,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1152,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1153,,13.0,,,Finance,not-a-date,,True,East
+1154,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1155,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1156,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1157,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1158,,32.0,,,Marketing,2022-02-14,76.5,True,
+1159,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1160,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1161,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1162,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1163,,13.0,,,Finance,not-a-date,,True,East
+1164,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1165,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1166,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1167,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1168,,32.0,,,Marketing,2022-02-14,76.5,True,
+1169,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1170,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1171,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1172,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1173,,13.0,,,Finance,not-a-date,,True,East
+1174,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1175,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1176,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1177,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1178,,32.0,,,Marketing,2022-02-14,76.5,True,
+1179,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1180,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1181,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1182,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1183,,13.0,,,Finance,not-a-date,,True,East
+1184,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1185,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1186,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1187,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1188,,32.0,,,Marketing,2022-02-14,76.5,True,
+1189,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1190,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1191,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1192,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1193,,13.0,,,Finance,not-a-date,,True,East
+1194,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1195,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1196,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1197,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1198,,32.0,,,Marketing,2022-02-14,76.5,True,
+1199,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1200,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1201,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1202,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1203,,13.0,,,Finance,not-a-date,,True,East
+1204,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1205,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1206,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1207,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1208,,32.0,,,Marketing,2022-02-14,76.5,True,
+1209,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1210,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1211,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1212,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1213,,13.0,,,Finance,not-a-date,,True,East
+1214,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1215,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1216,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1217,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1218,,32.0,,,Marketing,2022-02-14,76.5,True,
+1219,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1220,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1221,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1222,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1223,,13.0,,,Finance,not-a-date,,True,East
+1224,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1225,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1226,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1227,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1228,,32.0,,,Marketing,2022-02-14,76.5,True,
+1229,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1230,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1231,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1232,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1233,,13.0,,,Finance,not-a-date,,True,East
+1234,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1235,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1236,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1237,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1238,,32.0,,,Marketing,2022-02-14,76.5,True,
+1239,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1240,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1241,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1242,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1243,,13.0,,,Finance,not-a-date,,True,East
+1244,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1245,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1246,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1247,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1248,,32.0,,,Marketing,2022-02-14,76.5,True,
+1249,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1250,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1251,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1252,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1253,,13.0,,,Finance,not-a-date,,True,East
+1254,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1255,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1256,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1257,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1258,,32.0,,,Marketing,2022-02-14,76.5,True,
+1259,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1260,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1261,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1262,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1263,,13.0,,,Finance,not-a-date,,True,East
+1264,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1265,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1266,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1267,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1268,,32.0,,,Marketing,2022-02-14,76.5,True,
+1269,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1270,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1271,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1272,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1273,,13.0,,,Finance,not-a-date,,True,East
+1274,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1275,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1276,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1277,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1278,,32.0,,,Marketing,2022-02-14,76.5,True,
+1279,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1280,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1281,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1282,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1283,,13.0,,,Finance,not-a-date,,True,East
+1284,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1285,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1286,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1287,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1288,,32.0,,,Marketing,2022-02-14,76.5,True,
+1289,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1290,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1291,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1292,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1293,,13.0,,,Finance,not-a-date,,True,East
+1294,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1295,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1296,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1297,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1298,,32.0,,,Marketing,2022-02-14,76.5,True,
+1299,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1300,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1301,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1302,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1303,,13.0,,,Finance,not-a-date,,True,East
+1304,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1305,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1306,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1307,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1308,,32.0,,,Marketing,2022-02-14,76.5,True,
+1309,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1310,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1311,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1312,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1313,,13.0,,,Finance,not-a-date,,True,East
+1314,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1315,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1316,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1317,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1318,,32.0,,,Marketing,2022-02-14,76.5,True,
+1319,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1320,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1321,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1322,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1323,,13.0,,,Finance,not-a-date,,True,East
+1324,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1325,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1326,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1327,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1328,,32.0,,,Marketing,2022-02-14,76.5,True,
+1329,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1330,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1331,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1332,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1333,,13.0,,,Finance,not-a-date,,True,East
+1334,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1335,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1336,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1337,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1338,,32.0,,,Marketing,2022-02-14,76.5,True,
+1339,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1340,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1341,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1342,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1343,,13.0,,,Finance,not-a-date,,True,East
+1344,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1345,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1346,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1347,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1348,,32.0,,,Marketing,2022-02-14,76.5,True,
+1349,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1350,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1351,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1352,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1353,,13.0,,,Finance,not-a-date,,True,East
+1354,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1355,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1356,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1357,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1358,,32.0,,,Marketing,2022-02-14,76.5,True,
+1359,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1360,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1361,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1362,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1363,,13.0,,,Finance,not-a-date,,True,East
+1364,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1365,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1366,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1367,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1368,,32.0,,,Marketing,2022-02-14,76.5,True,
+1369,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1370,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1371,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1372,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1373,,13.0,,,Finance,not-a-date,,True,East
+1374,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1375,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1376,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1377,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1378,,32.0,,,Marketing,2022-02-14,76.5,True,
+1379,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1380,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1381,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1382,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1383,,13.0,,,Finance,not-a-date,,True,East
+1384,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1385,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1386,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1387,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1388,,32.0,,,Marketing,2022-02-14,76.5,True,
+1389,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1390,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1391,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1392,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1393,,13.0,,,Finance,not-a-date,,True,East
+1394,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1395,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1396,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1397,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1398,,32.0,,,Marketing,2022-02-14,76.5,True,
+1399,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1400,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1401,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1402,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1403,,13.0,,,Finance,not-a-date,,True,East
+1404,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1405,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1406,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1407,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1408,,32.0,,,Marketing,2022-02-14,76.5,True,
+1409,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1410,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1411,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1412,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1413,,13.0,,,Finance,not-a-date,,True,East
+1414,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1415,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1416,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1417,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1418,,32.0,,,Marketing,2022-02-14,76.5,True,
+1419,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1420,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1421,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1422,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1423,,13.0,,,Finance,not-a-date,,True,East
+1424,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1425,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1426,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1427,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1428,,32.0,,,Marketing,2022-02-14,76.5,True,
+1429,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1430,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1431,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1432,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1433,,13.0,,,Finance,not-a-date,,True,East
+1434,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1435,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1436,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1437,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1438,,32.0,,,Marketing,2022-02-14,76.5,True,
+1439,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1440,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1441,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1442,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1443,,13.0,,,Finance,not-a-date,,True,East
+1444,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1445,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1446,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1447,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1448,,32.0,,,Marketing,2022-02-14,76.5,True,
+1449,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1450,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1451,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1452,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1453,,13.0,,,Finance,not-a-date,,True,East
+1454,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1455,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1456,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1457,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1458,,32.0,,,Marketing,2022-02-14,76.5,True,
+1459,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1460,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1461,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1462,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1463,,13.0,,,Finance,not-a-date,,True,East
+1464,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1465,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1466,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1467,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1468,,32.0,,,Marketing,2022-02-14,76.5,True,
+1469,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1470,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1471,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1472,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1473,,13.0,,,Finance,not-a-date,,True,East
+1474,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1475,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1476,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1477,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1478,,32.0,,,Marketing,2022-02-14,76.5,True,
+1479,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1480,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1481,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1482,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1483,,13.0,,,Finance,not-a-date,,True,East
+1484,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1485,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1486,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1487,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1488,,32.0,,,Marketing,2022-02-14,76.5,True,
+1489,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1490,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West
+1491,Alice Johnson,25.0,alice@email.com,50000.0,HR,2020-01-15,85.5,True,North
+1492,Bob Smith,34.0,bob@,60000.0,IT,2019-03-22,72.3,False,South
+1493,,13.0,,,Finance,not-a-date,,True,East
+1494,Diana Prince,51.0,diana@email.com,75000.0,,,91.2,False,West
+1495,Eve Adams,28.0,not-an-email,55000.0,IT,2021-07-01,55.42500000000001,False,
+1496,Alice Johnson,,alice@email.com,82500.0,HR,2018-11-30,88.0,True,North
+1497,Bob Smith,45.0,bob@,48000.0,Finance,,,False,East
+1498,,32.0,,,Marketing,2022-02-14,76.5,True,
+1499,Diana Prince,,diana@email.com,62000.0,,2020-09-05,108.82499999999999,False,South
+1500,Eve Adams,29.0,not-an-email,58000.0,IT,2021-12-01,83.1,False,West

@@ -1,0 +1,307 @@
+{
+  "started": "2026-04-02T15:11:43.634242",
+  "duration_ms": 65,
+  "raw": {
+    "shape": {
+      "rows": 530,
+      "cols": 10
+    },
+    "columns": {
+      "CustomerID": {
+        "dtype": "int64",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 500,
+        "sample": [
+          "1001",
+          "1002",
+          "1003"
+        ],
+        "mean": 1249.9226,
+        "std": 144.1698,
+        "min": 1001.0,
+        "max": 1500.0
+      },
+      "Name": {
+        "dtype": "str",
+        "missing": 107,
+        "missing_pct": 20.19,
+        "unique": 4,
+        "sample": [
+          "Alice Johnson",
+          "Bob Smith",
+          "Diana Prince"
+        ]
+      },
+      "Age": {
+        "dtype": "float64",
+        "missing": 104,
+        "missing_pct": 19.62,
+        "unique": 8,
+        "sample": [
+          "25.0",
+          "34.0",
+          "-5.0"
+        ],
+        "mean": 47.8005,
+        "std": 58.4012,
+        "min": -5.0,
+        "max": 200.0
+      },
+      "Email": {
+        "dtype": "str",
+        "missing": 107,
+        "missing_pct": 20.19,
+        "unique": 4,
+        "sample": [
+          "alice@email.com",
+          "bob@",
+          "diana@email.com"
+        ]
+      },
+      "Salary": {
+        "dtype": "float64",
+        "missing": 107,
+        "missing_pct": 20.19,
+        "unique": 8,
+        "sample": [
+          "50000.0",
+          "60000.0",
+          "75000.0"
+        ],
+        "mean": 176236.2813,
+        "std": 312237.9965,
+        "min": 48000.0,
+        "max": 999999.0
+      },
+      "Department": {
+        "dtype": "str",
+        "missing": 103,
+        "missing_pct": 19.43,
+        "unique": 4,
+        "sample": [
+          "HR",
+          "IT",
+          "Finance"
+        ]
+      },
+      "JoinDate": {
+        "dtype": "str",
+        "missing": 104,
+        "missing_pct": 19.62,
+        "unique": 8,
+        "sample": [
+          "2020-01-15",
+          "2019-03-22",
+          "not-a-date"
+        ]
+      },
+      "Score": {
+        "dtype": "float64",
+        "missing": 107,
+        "missing_pct": 20.19,
+        "unique": 8,
+        "sample": [
+          "85.5",
+          "72.3",
+          "91.2"
+        ],
+        "mean": 85.0551,
+        "std": 52.8078,
+        "min": -10.0,
+        "max": 200.0
+      },
+      "Active": {
+        "dtype": "str",
+        "missing": 109,
+        "missing_pct": 20.57,
+        "unique": 8,
+        "sample": [
+          "Yes",
+          "No",
+          "1"
+        ]
+      },
+      "Region": {
+        "dtype": "str",
+        "missing": 106,
+        "missing_pct": 20.0,
+        "unique": 4,
+        "sample": [
+          "North",
+          "South",
+          "East"
+        ]
+      }
+    },
+    "duplicates": 30,
+    "total_missing": 954,
+    "missing_pct": 18.0
+  },
+  "clean": {
+    "shape": {
+      "rows": 500,
+      "cols": 10
+    },
+    "columns": {
+      "CustomerID": {
+        "dtype": "int64",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 500,
+        "sample": [
+          "1001",
+          "1002",
+          "1003"
+        ],
+        "mean": 1250.5,
+        "std": 144.4818,
+        "min": 1001.0,
+        "max": 1500.0
+      },
+      "Name": {
+        "dtype": "str",
+        "missing": 100,
+        "missing_pct": 20.0,
+        "unique": 4,
+        "sample": [
+          "Alice Johnson",
+          "Bob Smith",
+          "Diana Prince"
+        ]
+      },
+      "Age": {
+        "dtype": "float64",
+        "missing": 100,
+        "missing_pct": 20.0,
+        "unique": 8,
+        "sample": [
+          "25.0",
+          "34.0",
+          "13.0"
+        ],
+        "mean": 32.125,
+        "std": 11.0188,
+        "min": 13.0,
+        "max": 51.0
+      },
+      "Email": {
+        "dtype": "str",
+        "missing": 100,
+        "missing_pct": 20.0,
+        "unique": 4,
+        "sample": [
+          "alice@email.com",
+          "bob@",
+          "diana@email.com"
+        ]
+      },
+      "Salary": {
+        "dtype": "float64",
+        "missing": 100,
+        "missing_pct": 20.0,
+        "unique": 8,
+        "sample": [
+          "50000.0",
+          "60000.0",
+          "75000.0"
+        ],
+        "mean": 61312.5,
+        "std": 11163.3393,
+        "min": 48000.0,
+        "max": 82500.0
+      },
+      "Department": {
+        "dtype": "str",
+        "missing": 100,
+        "missing_pct": 20.0,
+        "unique": 4,
+        "sample": [
+          "HR",
+          "IT",
+          "Finance"
+        ]
+      },
+      "JoinDate": {
+        "dtype": "str",
+        "missing": 100,
+        "missing_pct": 20.0,
+        "unique": 8,
+        "sample": [
+          "2020-01-15",
+          "2019-03-22",
+          "not-a-date"
+        ]
+      },
+      "Score": {
+        "dtype": "float64",
+        "missing": 100,
+        "missing_pct": 20.0,
+        "unique": 8,
+        "sample": [
+          "85.5",
+          "72.3",
+          "91.2"
+        ],
+        "mean": 82.6063,
+        "std": 14.5152,
+        "min": 55.42500000000001,
+        "max": 108.82499999999999
+      },
+      "Active": {
+        "dtype": "boolean",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "unique": 2,
+        "sample": [
+          "True",
+          "False",
+          "True"
+        ],
+        "mean": 0.4,
+        "std": 0.4904,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "Region": {
+        "dtype": "str",
+        "missing": 100,
+        "missing_pct": 20.0,
+        "unique": 4,
+        "sample": [
+          "North",
+          "South",
+          "East"
+        ]
+      }
+    },
+    "duplicates": 0,
+    "total_missing": 800,
+    "missing_pct": 16.0
+  },
+  "steps_applied": [
+    "[dtype] 'Active': object \u2192 boolean",
+    "[duplicates] Removed 30 duplicate rows. (530 \u2192 500)",
+    "[missing] 'Name': filled 100 NaNs with mode ('Alice Johnson')",
+    "[missing] 'Age': filled 100 NaNs with median (30.5)",
+    "[missing] 'Email': filled 100 NaNs with mode ('alice@email.com')",
+    "[missing] 'Salary': filled 100 NaNs with median (59000.0)",
+    "[missing] 'Department': filled 100 NaNs with mode ('IT')",
+    "[missing] 'JoinDate': filled 100 NaNs with mode ('2018-11-30')",
+    "[missing] 'Score': filled 100 NaNs with median (84.3)",
+    "[missing] 'Active': filled 100 NaNs with mode (False)",
+    "[missing] 'Region': filled 100 NaNs with mode ('East')",
+    "[missing] Total: 900 \u2192 800 missing values.",
+    "[outlier] 'Age': capped 100 outliers to [13.00, 51.00]",
+    "[outlier] 'Salary': capped 50 outliers to [36500.00, 82500.00]",
+    "[outlier] 'Score': capped 100 outliers to [55.43, 108.82]"
+  ],
+  "summary": {
+    "rows_before": 530,
+    "rows_after": 500,
+    "rows_removed": 30,
+    "missing_before": 954,
+    "missing_after": 800,
+    "duplicates_removed": 30
+  }
+}
